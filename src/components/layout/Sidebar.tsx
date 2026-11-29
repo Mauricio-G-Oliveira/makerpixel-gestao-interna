@@ -16,6 +16,7 @@ import {
   UserCheck,
   LogOut,
   Laptop,
+  Sparkles,
 } from 'lucide-react';
 import { MakerPixelLogo } from '../visual/MakerPixelLogo';
 import { useAuth } from '../../store/authContext';
@@ -54,6 +55,14 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, badgeContagen
       label: 'Prospecção',
       icon: Target,
       badge: badgeContagens?.leadsSemana ? `${badgeContagens.leadsSemana} fila` : null,
+      badgeColor: 'bg-maker-primary text-white',
+      socioOnly: false,
+    },
+    {
+      to: '/apresentacao',
+      label: 'Apresentação Comercial',
+      icon: Sparkles,
+      badge: '30 artes',
       badgeColor: 'bg-maker-primary text-white',
       socioOnly: false,
     },

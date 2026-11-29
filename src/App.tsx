@@ -13,6 +13,7 @@ import { ProjetosPage } from './pages/Projetos';
 import { TreinamentosPage } from './pages/Treinamentos';
 import { SuportePage } from './pages/Suporte';
 import { ConfiguracoesPage } from './pages/Configuracoes';
+import { ApresentacaoPage } from './pages/Apresentacao';
 
 // Guardião de Rota: Exige autenticação do titular único
 const RotaProtegida: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -56,6 +57,7 @@ export const App: React.FC = () => {
             <Route index element={<DashboardPage />} />
             <Route path="clientes" element={<ClientesPage />} />
             <Route path="prospeccao" element={<ProspeccaoPage />} />
+            <Route path="apresentacao" element={<ApresentacaoPage />} />
             <Route path="contratos" element={<ContratosPage />} />
             <Route path="financeiro" element={<FinanceiroPage />} />
             <Route path="distribuicao-lucros" element={<DistribuicaoLucrosPage />} />
