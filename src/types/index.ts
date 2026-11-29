@@ -93,11 +93,27 @@ export interface LeadProspeccao {
 
 export type TipoContrato = 'MENSALIDADE' | 'IMPLANTACAO' | 'SOB_MEDIDA' | 'TREINAMENTO';
 export type SituacaoContrato = 'PROPOSTA' | 'ATIVO' | 'SUSPENSO' | 'ENCERRADO';
+export type TipoPlanoContrato = 'ESSENCIAL' | 'ESCRITORIO' | 'ESCRITORIO_PLUS' | 'PERSONALIZADO';
 
 export interface ModuloContratado {
   id: string;
   nome: string;
   preco: number;
+}
+
+export interface PlanoContabilInfo {
+  id: TipoPlanoContrato;
+  nome: string;
+  tagline: string;
+  limiteUsuarios: number | 'ILIMITADO';
+  limiteUsuariosTexto: string;
+  limiteEmpresas: number | 'ILIMITADO';
+  limiteEmpresasTexto: string;
+  armazenamentoTexto: string;
+  precoMensalSugerido: number;
+  destaque?: boolean;
+  descricao: string;
+  recursosInclusos: string[];
 }
 
 export interface ReajusteHistorico {
@@ -114,9 +130,12 @@ export interface Contrato {
   numero: string;
   clienteId: string;
   tipo: TipoContrato;
+  plano?: TipoPlanoContrato;
+  limiteUsuarios?: number | 'ILIMITADO';
+  limiteEmpresas?: number | 'ILIMITADO';
   modulos: ModuloContratado[];
   desconto: number;
-  valorTotal: number; // soma dos modulos - desconto
+  valorTotal: number; // soma do plano + serviços adicionais - desconto
   inicio: string; // AAAA-MM-DD
   vigenciaMeses: number; // padrão 12
   diaVencimento: number; // 1 a 28

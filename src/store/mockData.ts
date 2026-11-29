@@ -13,16 +13,81 @@ import {
   AuditoriaItem,
   LeadProspeccao,
   ModuloContratado,
+  PlanoContabilInfo,
 } from '../types';
 import { CLIENTES_TUBARAO, LEADS_TUBARAO } from './contatosTubarao';
 
-// Catálogo de Serviços e Módulos do MakerPixel Contábil
+// Recursos Nativos Inclusos em 100% dos Planos da Plataforma
+export const RECURSOS_PADRAO_CENTRAL_CONTABIL: string[] = [
+  'Busca Contínua na SEF/SC (NFC-e 65, NF-e 55, CT-e 57 sem intermediadores)',
+  'Cofre A1 com Criptografia de Ponta a Ponta AES-256-GCM',
+  'Auditoria Contínua IBS/CBS (LC 214/2025 & Motor RTC)',
+  'Em Dia: Gestão Diária de Obrigações & Checklist Mensal',
+  'DANFSe Nacional WASM (100% no Navegador com Zero Telemetria)',
+  'Conversor Universal XML → Excel Multi-Aba (Notas e Itens)',
+  'Exportação Padronizada para SCI Único e outros ERPs',
+  'Garantias LGPD: Portabilidade em ZIP e Expurgo Definitivo',
+];
+
+// Planos Oficiais da Plataforma Central Contábil by MakerPixel Tech
+export const PLANOS_CENTRAL_CONTABIL: PlanoContabilInfo[] = [
+  {
+    id: 'ESSENCIAL',
+    nome: 'Plano Essencial',
+    tagline: 'Para contadores autônomos e pequenos escritórios',
+    limiteUsuarios: 2,
+    limiteUsuariosTexto: 'Até 2 usuários simultâneos',
+    limiteEmpresas: 30,
+    limiteEmpresasTexto: 'Até 30 empresas atendidas',
+    armazenamentoTexto: '13 meses de histórico',
+    precoMensalSugerido: 349,
+    destaque: false,
+    descricao: 'Ideal para o contador titular e 1 assistente fiscal. Inclui 100% dos módulos do sistema, sem travas funcionais.',
+    recursosInclusos: RECURSOS_PADRAO_CENTRAL_CONTABIL,
+  },
+  {
+    id: 'ESCRITORIO',
+    nome: 'Plano Escritório',
+    tagline: 'Para escritórios em expansão estruturarem a equipe',
+    limiteUsuarios: 5,
+    limiteUsuariosTexto: 'Até 5 usuários no painel',
+    limiteEmpresas: 80,
+    limiteEmpresasTexto: 'Até 80 empresas atendidas',
+    armazenamentoTexto: '13 meses de histórico',
+    precoMensalSugerido: 649,
+    destaque: true,
+    descricao: 'A melhor escolha para escritórios estruturados com setores Fiscal, Contábil e Pessoal. Suporte prioritário com o desenvolvedor.',
+    recursosInclusos: RECURSOS_PADRAO_CENTRAL_CONTABIL,
+  },
+  {
+    id: 'ESCRITORIO_PLUS',
+    nome: 'Plano Escritório+',
+    tagline: 'Para bancas contábeis com alto volume diário de NFC-e',
+    limiteUsuarios: 'ILIMITADO',
+    limiteUsuariosTexto: 'Usuários ilimitados',
+    limiteEmpresas: 'ILIMITADO',
+    limiteEmpresasTexto: 'Mais de 80 empresas atendidas',
+    armazenamentoTexto: 'Estendido (24+ meses)',
+    precoMensalSugerido: 1149,
+    destaque: false,
+    descricao: 'Sem limite de colaboradores nem de empresas. Canal VIP direto com o desenvolvedor Maurício e SLA garantido.',
+    recursosInclusos: RECURSOS_PADRAO_CENTRAL_CONTABIL,
+  },
+];
+
+// Serviços Adicionais Opcionais para Contrato
+export const SERVICOS_ADICIONAIS_CONTRATO: ModuloContratado[] = [
+  { id: 'srv-implantacao', nome: 'Implantação & Onboarding Guiado (Configuração A1/SAT)', preco: 450 },
+  { id: 'srv-treinamento', nome: 'Treinamento Técnico com Certificado Oficial (Equipe Fiscal)', preco: 350 },
+  { id: 'srv-usuario-extra', nome: 'Acesso / Usuário Adicional Avulso (Mensal)', preco: 60 },
+];
+
+// Compatibilidade retroativa
 export const MODULOS_DISPONIVEIS: ModuloContratado[] = [
-  { id: 'mod-1', nome: 'Conciliação Bancária Automática', preco: 250 },
-  { id: 'mod-2', nome: 'Integração com SCI Único', preco: 350 },
-  { id: 'mod-3', nome: 'Controle de Vencimentos e Obrigações', preco: 200 },
-  { id: 'mod-4', nome: 'Gestão de Entregas por Setor', preco: 180 },
-  { id: 'mod-5', nome: 'Robô de Conferências Fiscais', preco: 220 },
+  { id: 'plano-essencial', nome: 'Assinatura Central Contábil - Plano Essencial (Até 2 usuários)', preco: 349 },
+  { id: 'plano-escritorio', nome: 'Assinatura Central Contábil - Plano Escritório (Até 5 usuários)', preco: 649 },
+  { id: 'plano-escritorio-plus', nome: 'Assinatura Central Contábil - Plano Escritório+ (Ilimitado)', preco: 1149 },
+  ...SERVICOS_ADICIONAIS_CONTRATO,
 ];
 
 // Estrutura Societária Oficial - Titular Único (100% Maurício G. Oliveira)
