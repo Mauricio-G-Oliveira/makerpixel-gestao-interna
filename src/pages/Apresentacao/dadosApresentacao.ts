@@ -36,21 +36,21 @@ export const MATERIAIS_COMERCIAIS: MaterialComercial[] = [
     id: 'mat-central-poster',
     titulo: 'Ecossistema Central Contábil (Tudo num Lugar Só)',
     categoria: 'mockups',
-    subtitulo: 'Visão integrada de automação contábil, fiscal e vencimentos',
+    subtitulo: 'Visão integrada com NotaSync, Auditor IBS/CBS e Em Dia',
     imagemUrl: './materiais/post-07.png',
-    descricao: 'Apresenta a suíte completa da MakerPixel: Captura de Documentos (NotaSync), Conciliação Bancária Automática, Controle de Obrigações/Vencimentos e Robôs de Conferência Fiscal para escritórios que usam SCI Único e outros ERPs.',
-    textoWhatsApp: `Olá! Desenvolvemos na MakerPixel uma Central Contábil integrada para escritórios de SC: captura automática de XMLs na SEF/SC, conciliação bancária em segundos e controle de vencimentos de alvarás e CNDs. Posso te apresentar em 10 minutinhos pelo Meet?`,
-    tags: ['Central Contábil', 'Ecossistema', 'SCI Único', 'Produtividade'],
+    descricao: 'Apresenta a plataforma da MakerPixel: Captura de Documentos Fiscais na SEF/SC (NotaSync), Auditoria de IBS/CBS da Reforma Tributária com a calculadora da Receita Federal e Gestão de Obrigações do Escritório (Em Dia).',
+    textoWhatsApp: `Olá! Desenvolvemos na MakerPixel uma plataforma para escritórios de SC: captura automática de XMLs de NFC-e na SEF/SC pelo NotaSync, conferência de IBS/CBS da Reforma Tributária e checklist de obrigações com o Em Dia. Posso te apresentar em 10 minutinhos pelo Meet?`,
+    tags: ['Central Contábil', 'NotaSync', 'Auditor IBS/CBS', 'Em Dia'],
   },
   {
     id: 'mat-print-site-desktop',
-    titulo: 'Portal Oficial MakerPixel Techsystem (Desktop)',
+    titulo: 'Site MakerPixel Techsystem (Desktop)',
     categoria: 'mockups',
-    subtitulo: 'Portal público institucional em www.makerpixeltech.com.br',
+    subtitulo: 'Página institucional em www.makerpixeltech.com.br',
     imagemUrl: './materiais/print_makerpixelsite_desktop.png',
-    descricao: 'Captura completa da página inicial do portal oficial, destacando a proposta de valor, status do programa piloto em Santa Catarina e canais de contato direto com o desenvolvedor.',
-    textoWhatsApp: `Nosso portal oficial está no ar com todos os detalhes técnicos do NotaSync e dos módulos fiscais: https://www.makerpixeltech.com.br. Atendemos escritórios contábeis de Santa Catarina com suporte direto do desenvolvedor.`,
-    tags: ['Portal Oficial', 'Institucional', 'Santa Catarina'],
+    descricao: 'Captura da página inicial do site, destacando a proposta de valor, status do programa piloto em Santa Catarina e canais de contato direto com o desenvolvedor.',
+    textoWhatsApp: `Nosso site está no ar com todos os detalhes técnicos do NotaSync e dos módulos fiscais: https://www.makerpixeltech.com.br. Atendemos escritórios contábeis de Santa Catarina com suporte direto do desenvolvedor.`,
+    tags: ['Site', 'Institucional', 'Santa Catarina'],
   },
 
   // 2. CARROSSÉIS DIDÁTICOS (PASSO A PASSO & SEGURANÇA)
@@ -71,7 +71,7 @@ export const MATERIAIS_COMERCIAIS: MaterialComercial[] = [
 1️⃣ Conecta o certificado A1 do escritório vinculado no SAT estadual;
 2️⃣ Cadastra os CNPJs atendidos uma única vez;
 3️⃣ O robô baixa as NFC-e e cancelamentos de madrugada direto da SEF/SC;
-4️⃣ Você baixa o ZIP mensal pronto para o SCI Único.
+4️⃣ Você baixa o ZIP com os XML organizados por empresa e competência, para importar no seu sistema contábil.
 Sem cobrar taxa por nota consultada e sem depender de o cliente te mandar nada!`,
     tags: ['Passo a Passo', 'Carrossel', 'Automação', 'Sem Cobrar Cliente'],
   },
@@ -202,7 +202,7 @@ export const SLIDES_APRESENTACAO: SlideApresentacao[] = [
     tempoSugerido: 'Minuto 6 a 9',
     imagemUrl: './materiais/post-02-1.png',
     pontoChave: 'Implantação em menos de 48h sem mudar o software contábil que você já usa.',
-    roteiroFala: `A implantação não exige trocar nada no seu escritório: 1) Vinculamos o certificado do escritório no SAT; 2) Cadastramos a lista de CNPJs atendidos; 3) O robô roda de madrugada em segundo plano; 4) No final do período, você baixa o lote compactado e importa diretamente no SCI Único ou no seu ERP contábil habitual. E o melhor: sem cobrança de taxas por nota consultada.`,
+    roteiroFala: `A implantação não exige trocar nada no seu escritório: 1) Vinculamos o certificado do escritório no SAT; 2) Cadastramos a lista de CNPJs atendidos; 3) O robô roda de madrugada em segundo plano; 4) No final do período, você baixa o lote compactado e importa diretamente no seu ERP contábil habitual. E o melhor: sem cobrança de taxas por nota consultada.`,
     perguntaGatilho: `"O seu sistema contábil principal hoje é o SCI Único, Domínio ou Questor?"`,
   },
   {

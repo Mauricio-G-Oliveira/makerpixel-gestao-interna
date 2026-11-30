@@ -204,7 +204,7 @@ export const TreinamentosPage: React.FC = () => {
                   Manuais Técnicos do NotaSync, SEF/SC & Script de Vendas
                 </h2>
                 <p className="text-xs text-slate-300 max-w-2xl leading-relaxed">
-                  Arquivos preparados para você dominar a tecnologia, o webservice da Fazenda de SC, a rotina de partidas dobradas no SCI Único e conduzir reuniões comerciais com contadores de igual para igual.
+                  Arquivos preparados para você dominar a tecnologia, a busca de notas na SEF/SC, o Auditor IBS/CBS e o Em Dia, conduzindo conversas comerciais com segurança.
                 </p>
               </div>
 
@@ -234,7 +234,6 @@ export const TreinamentosPage: React.FC = () => {
               {[
                 { id: 'todos', label: 'Todos os Manuais' },
                 { id: 'engenharia', label: 'SEF/SC & SAT' },
-                { id: 'sci-unico', label: 'SCI Único & Bancos' },
                 { id: 'rotina-fiscal', label: 'Calendário Fiscal SC' },
                 { id: 'objecoes', label: 'Matriz de Objeções' },
                 { id: 'vendas', label: 'Roteiro 15 Minutos' },
@@ -257,7 +256,7 @@ export const TreinamentosPage: React.FC = () => {
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
-                placeholder="Buscar conceitos (ex: A1, 03:00, SCI, DAS)..."
+                placeholder="Buscar conceitos (ex: A1, 03:00, SEF/SC, IBS/CBS, DAS)..."
                 value={buscaEstudos}
                 onChange={e => setBuscaEstudos(e.target.value)}
                 className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-maker-border dark:border-maker-darkBorder bg-white dark:bg-maker-darkCard text-slate-900 dark:text-white placeholder:text-slate-400 min-h-[38px]"
@@ -294,11 +293,11 @@ export const TreinamentosPage: React.FC = () => {
                           variant={
                             manual.categoria === 'engenharia'
                               ? 'primary'
-                              : manual.categoria === 'sci-unico'
-                              ? 'warning'
                               : manual.categoria === 'rotina-fiscal'
                               ? 'danger'
                               : manual.categoria === 'objecoes'
+                              ? 'warning'
+                              : manual.categoria === 'auditor-reforma'
                               ? 'neutral'
                               : 'success'
                           }
