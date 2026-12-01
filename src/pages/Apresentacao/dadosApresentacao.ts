@@ -103,7 +103,7 @@ Segurança técnica desenhada para a rotina contábil.`,
     categoria: 'dor',
     subtitulo: 'Toca na ferida do fechamento fiscal manual de final de mês',
     imagemUrl: './materiais/post-01.png',
-    descricao: 'Ideal para primeira abordagem. Foca na frustração real do setor fiscal: clientes que não mandam XML, notas canceladas que ninguém avisou e horas perdidas baixando nota por nota no portal da Fazenda.',
+    descricao: 'Ideal para primeira abordagem. Foca na frustração real do setor fiscal: clientes que não mandam XML, notas canceladas que ninguém avisou e tempo perdido baixando nota por nota no site da Fazenda.',
     textoWhatsApp: `Cobrar XML de cliente no dia 30 é a pior parte do fechamento fiscal, né?
 Com o NotaSync, esse processo roda sozinho de madrugada direto da Fazenda de SC (SEF/SC).
 Menos tempo cobrando documento, mais tempo para a contabilidade consultiva do seu escritório.
@@ -184,7 +184,7 @@ export const SLIDES_APRESENTACAO: SlideApresentacao[] = [
     tempoSugerido: 'Minuto 0 a 3',
     imagemUrl: './materiais/post-01.png',
     pontoChave: 'A equipe fiscal perde dias ligando e cobrando XMLs de NFC-e de comerciantes e MEIs.',
-    roteiroFala: `Prezado [Nome do Contador], todo mês é o mesmo sufoco: chega o dia 28 ou 30 e a equipe fiscal tem que parar tudo para ligar para cliente pedindo arquivo XML. O cliente manda compactado errado, esquece de enviar, ou não avisa que cancelou nota. A equipe acaba tendo que entrar no portal da SEF/SC e baixar nota por nota na mão. Isso queima de 15 a 30 horas por mês de um analista fiscal que poderia estar fazendo planejamento tributário ou consultoria.`,
+    roteiroFala: `Prezado [Nome do Contador], todo mês é o mesmo sufoco: chega o dia 28 ou 30 e a equipe fiscal tem que parar tudo para ligar para cliente pedindo arquivo XML. O cliente manda compactado errado, esquece de enviar, ou não avisa que cancelou nota. A equipe acaba tendo que entrar no site da SEF/SC e baixar nota por nota na mão. Cobrar XML cliente por cliente toma horas valiosas da equipe fiscal todo mês, tempo que poderia estar dedicado ao atendimento ou consultoria.`,
     perguntaGatilho: `"Quantas horas em média sua equipe gasta todo final de mês só correndo atrás de XML que o cliente não mandou?"`,
   },
   {
