@@ -28,8 +28,8 @@ export const MATERIAIS_COMERCIAIS: MaterialComercial[] = [
     categoria: 'mockups',
     subtitulo: 'Dashboard de monitoramento das NFC-e capturadas na SEF/SC',
     imagemUrl: './materiais/post-03.png',
-    descricao: 'Mockup de alta fidelidade mostrando o painel web: 42 empresas monitoradas, 18.420 notas no mês, 12 cancelamentos identificados e status da busca da madrugada (03:00). Demonstra transparência e organização profissional.',
-    textoWhatsApp: `Olá! Segue uma prévia da tela do NotaSync da MakerPixel. É assim que o setor fiscal acompanha as NFC-e de todos os clientes do escritório em um único lugar: confirmação de download noturno, notas canceladas na SEF/SC e geração do pacote ZIP pronto para o seu ERP contábil. Quer ver funcionando na prática?`,
+    descricao: 'Mockup de alta fidelidade mostrando o painel web: 42 empresas monitoradas, 18.420 notas no mês, 12 cancelamentos identificados e status da busca da madrugada (03:00). Tela ilustrativa, dados fictícios. Demonstra transparência e organização profissional.',
+    textoWhatsApp: `Olá! Segue uma prévia da tela do NotaSync da MakerPixel (tela ilustrativa, dados fictícios). É assim que o setor fiscal acompanha as NFC-e de todos os clientes do escritório em um único lugar: confirmação de download noturno, notas canceladas na SEF/SC e geração do pacote ZIP pronto para o seu ERP contábil. Quer ver funcionando na prática?`,
     tags: ['NotaSync', 'Dashboard', 'SEF/SC', 'NFC-e', 'Ao Vivo'],
   },
   {
