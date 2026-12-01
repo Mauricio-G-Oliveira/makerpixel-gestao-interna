@@ -240,10 +240,10 @@ No fechamento, o analista fiscal gera o arquivo ZIP com os XML organizados por e
         conteudo: `Objetivo: Mostrar os recursos complementares de auditoria da Reforma Tributária e acompanhamento operacional.
 O que falar:
 "Além da captura de documentos, a plataforma traz dois módulos essenciais:
-1) Auditor IBS/CBS: Confere com a calculadora da Receita Federal (serviço público em piloto) a tributação de IBS e CBS nas notas emitidas e recebidas, considerando a classificação fiscal e a tributação por NCM.
+1) Auditor IBS/CBS: Confere com a calculadora da Receita Federal (serviço público em piloto) a tributação de IBS e CBS nas notas emitidas e recebidas, considerando o limite do NCM cadastrado na nota.
 2) Módulo Em Dia: Organiza o checklist operacional de entregas fiscais e contábeis por competência, facilitando o acompanhamento das rotinas da equipe."`,
         destaques: [
-          'Conferência de IBS/CBS baseada no serviço público em piloto da Receita Federal.',
+          'Conferência de IBS/CBS baseada na calculadora da Receita Federal (serviço público em piloto) considerando o limite do NCM cadastrado.',
           'Controle de rotinas operacionais no Em Dia.',
           'Ambiente integrado para o setor fiscal.'
         ]

@@ -38,8 +38,8 @@ export const MATERIAIS_COMERCIAIS: MaterialComercial[] = [
     categoria: 'mockups',
     subtitulo: 'Visão integrada com NotaSync, Auditor IBS/CBS e Em Dia',
     imagemUrl: './materiais/post-07.png',
-    descricao: 'Apresenta a plataforma da MakerPixel: Captura de Documentos Fiscais na SEF/SC (NotaSync), Auditoria de IBS/CBS da Reforma Tributária com a calculadora da Receita Federal e Gestão de Obrigações do Escritório (Em Dia).',
-    textoWhatsApp: `Olá! Desenvolvemos na MakerPixel uma plataforma para escritórios de SC: captura automática de XMLs de NFC-e na SEF/SC pelo NotaSync, conferência de IBS/CBS da Reforma Tributária e checklist de obrigações com o Em Dia. Posso te apresentar em 10 minutinhos pelo Meet?`,
+    descricao: 'Apresenta a plataforma da MakerPixel: Captura de Documentos Fiscais na SEF/SC (NotaSync), Auditoria de IBS/CBS que confere com a calculadora da Receita Federal (serviço público em piloto) considerando o limite do NCM cadastrado na nota e Gestão de Obrigações do Escritório (Em Dia).',
+    textoWhatsApp: `Olá! Desenvolvemos na MakerPixel uma plataforma para escritórios de SC: captura de XMLs de NFC-e na SEF/SC pelo NotaSync, conferência de IBS/CBS com a calculadora da Receita Federal (serviço público em piloto) e checklist de obrigações com o Em Dia. Posso te apresentar em 10 minutinhos pelo Meet?`,
     tags: ['Central Contábil', 'NotaSync', 'Auditor IBS/CBS', 'Em Dia'],
   },
   {
@@ -87,12 +87,12 @@ Sem cobrar taxa por nota consultada e sem depender de o cliente te mandar nada!`
       './materiais/post-04-3.png',
       './materiais/post-04-4.png',
     ],
-    descricao: 'O maior receio do contador é a segurança do certificado digital. Esse material quebra essa barreira: explica a criptografia com chaves assimétricas, escopo estritamente restrito à SEF/SC (não acessa contas bancárias nem e-CAC) e trilha de auditoria completa.',
+    descricao: 'Aborda a segurança do certificado digital: explica a criptografia com chaves assimétricas, escopo restrito à SEF/SC (não acessa contas bancárias nem e-CAC) e trilha de auditoria para acompanhamento.',
     textoWhatsApp: `Sobre a segurança do certificado A1 no NotaSync:
-🔒 Criptografia em repouso com chave assimétrica (senha nunca fica em texto puro);
+🔒 Criptografia em repouso com chave assimétrica (senha não fica em texto puro);
 🏛️ Escopo restrito exclusivamente ao webservice da SEF/SC (sem acesso a contas ou e-CAC);
-📋 Trilha completa de auditoria em conformidade com a LGPD.
-Segurança técnica de nível bancário desenvolvida sob medida para a contabilidade.`,
+📋 Trilha de auditoria em conformidade com as diretrizes da LGPD.
+Segurança técnica desenhada para a rotina contábil.`,
     tags: ['Segurança', 'Certificado A1', 'LGPD', 'Criptografia'],
   },
 
@@ -122,7 +122,7 @@ Estamos abrindo vagas para o programa piloto em Tubarão e região. Quer fazer u
   },
   {
     id: 'mat-chamada-piloto',
-    titulo: 'Chamada Oficial: Vagas para o Programa Piloto em SC',
+    titulo: 'Chamada: Vagas para o Programa Piloto em SC',
     categoria: 'dor',
     subtitulo: 'Convite para escritórios parceiros pioneiros',
     imagemUrl: './materiais/post-09.png',
@@ -138,8 +138,8 @@ Estamos abrindo vagas para o programa piloto em Tubarão e região. Quer fazer u
     categoria: 'reforma',
     subtitulo: 'Classificação Tributária e o impacto no cadastro de produtos',
     imagemUrl: './materiais/post-05.png',
-    descricao: 'Conteúdo de alta autoridade técnica sobre o novo campo cClassTrib introduzido pelas notas técnicas da Reforma Tributária (IBS/CBS), posicionando a MakerPixel como referência atualizada.',
-    textoWhatsApp: `Você sabia que a Reforma Tributária já exige atenção com o campo cClassTrib no cadastro de mercadorias? Na MakerPixel estamos preparando ferramentas de validação fiscal para os escritórios não sofrerem na transição para o IBS e CBS. Quer saber mais sobre nossas rotinas fiscais?`,
+    descricao: 'Conteúdo técnico sobre o novo campo cClassTrib introduzido pelas notas técnicas da Reforma Tributária (IBS/CBS), explicando a conferência com a calculadora da Receita Federal (serviço público em piloto) considerando o limite do NCM cadastrado na nota.',
+    textoWhatsApp: `Você sabia que a Reforma Tributária já exige atenção com o campo cClassTrib no cadastro de mercadorias? Na MakerPixel temos o Auditor IBS/CBS, que confere com a calculadora da Receita Federal (serviço público em piloto) considerando o limite do NCM cadastrado na nota. Quer saber mais sobre nossas rotinas fiscais?`,
     tags: ['Reforma Tributária', 'cClassTrib', 'IBS', 'CBS', 'Fisco'],
   },
 
@@ -210,8 +210,8 @@ export const SLIDES_APRESENTACAO: SlideApresentacao[] = [
     titulo: 'Segurança & LGPD: Proteção do Certificado A1',
     tempoSugerido: 'Minuto 9 a 12',
     imagemUrl: './materiais/post-04-1.png',
-    pontoChave: 'Criptografia assimétrica em repouso e escopo restrito exclusivamente à SEF/SC.',
-    roteiroFala: `Sabemos que o certificado digital é o bem mais precioso do escritório. Por isso construímos uma arquitetura blindada: as chaves são criptografadas em repouso, a senha nunca é armazenada em texto puro, e o escopo do robô é estritamente restrito à captura de documentos na SEF/SC — ele não tem qualquer acesso a movimentações bancárias nem a serviços federais. Tudo com trilha de auditoria completa em conformidade com a LGPD.`,
+    pontoChave: 'Criptografia assimétrica em repouso e escopo restrito à SEF/SC.',
+    roteiroFala: `Sabemos que o certificado digital é o bem mais precioso do escritório. Por isso construímos uma arquitetura blindada: as chaves são criptografadas em repouso, a senha não é armazenada em texto puro, e o escopo do robô é restrito à captura de documentos na SEF/SC — ele não tem acesso a movimentações bancárias nem a serviços federais. Tudo com trilha de auditoria em conformidade com as diretrizes da LGPD.`,
     perguntaGatilho: `"Para nós, segurança não é diferencial, é pré-requisito fundamental."`,
   },
   {

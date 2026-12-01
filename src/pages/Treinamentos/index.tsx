@@ -621,7 +621,7 @@ export const TreinamentosPage: React.FC = () => {
         <Modal
           isOpen={Boolean(alunoCertificado)}
           onClose={() => setAlunoCertificado(null)}
-          title="Certificado Oficial MakerPixel"
+          title="Certificado de Conclusão MakerPixel"
           subtitle="Documento com autenticação e assinatura dos instrutores"
           maxWidth="xl"
         >

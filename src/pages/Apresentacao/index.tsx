@@ -114,7 +114,7 @@ export const ApresentacaoPage: React.FC = () => {
             rel="noopener noreferrer"
             className="min-h-[44px] px-4 py-2 text-xs font-semibold rounded-xl border border-maker-border dark:border-maker-darkBorder bg-white dark:bg-maker-darkCard text-slate-700 dark:text-slate-200 hover:bg-slate-50 flex items-center gap-2 transition-all"
           >
-            <ExternalLink className="w-4 h-4 text-slate-400" /> Acessar Portal Oficial
+            <ExternalLink className="w-4 h-4 text-slate-400" /> Acessar o Site
           </a>
         </div>
       </div>
@@ -127,7 +127,7 @@ export const ApresentacaoPage: React.FC = () => {
               <span className="text-[10px] font-bold uppercase tracking-wider bg-blue-500/20 text-blue-300 border border-blue-400/30 px-2 py-0.5 rounded-full">
                 Kit de Fechamento de Contratos
               </span>
-              <span className="text-xs text-slate-300">• 30 Artes Oficiais Sincronizadas</span>
+              <span className="text-xs text-slate-300">• 30 Materiais de Apresentação</span>
             </div>
             <h2 className="text-lg font-extrabold tracking-tight">
               Prospecção Consultiva com Material Visual de Alto Impacto
