@@ -616,7 +616,7 @@ export const TreinamentosPage: React.FC = () => {
         </div>
       )}
 
-      {/* MODAL DE CERTIFICADO OFICIAL MAKERPIXEL */}
+      {/* MODAL DE CERTIFICADO DE CONCLUSÃO MAKERPIXEL */}
       {alunoCertificado && (
         <Modal
           isOpen={Boolean(alunoCertificado)}
