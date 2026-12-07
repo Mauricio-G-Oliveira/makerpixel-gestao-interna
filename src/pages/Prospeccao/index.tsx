@@ -15,6 +15,10 @@ import {
   Check,
   Download,
   RotateCcw,
+  Power,
+  Play,
+  ShieldCheck,
+  Sparkles,
 } from 'lucide-react';
 import { Badge } from '../../components/common/Badge';
 import { Modal } from '../../components/common/Modal';
@@ -42,33 +46,89 @@ export const ProspeccaoPage: React.FC = () => {
   const [tipoPerda, setTipoPerda] = useState<'PERDIDO' | 'SAIU_DA_LISTA'>('PERDIDO');
   const [modalExportadorAberto, setModalExportadorAberto] = useState(false);
 
-  // Modelos de Mensagem com Variáveis
+  // Copiloto Semanal (Modo Seguro no WhatsApp Business - Máx 10/semana)
+  const [copilotoAtivo, setCopilotoAtivo] = useState<boolean>(() => {
+    const salvo = localStorage.getItem('mp_copiloto_ativo');
+    return salvo === null ? true : salvo === 'true';
+  });
+
+  const toggleCopiloto = () => {
+    setCopilotoAtivo(prev => {
+      const novo = !prev;
+      localStorage.setItem('mp_copiloto_ativo', String(novo));
+      return novo;
+    });
+  };
+
+  // Modelos de Mensagem com Variáveis (Baseados na Central Contábil v4.1.4)
   const [modeloSelecionado, setModeloSelecionado] = useState<'apresentacao' | 'lembrete' | 'demonstracao'>('apresentacao');
   const [mensagemEditada, setMensagemEditada] = useState('');
   const [copiadoToast, setCopiadoToast] = useState(false);
 
-  // Modelos pré-configurados
+  const variacoesApresentacao = [
+    'Olá, tudo bem? Aqui é o {autor}, desenvolvedor da MakerPixel aqui de Tubarão/SC.\n\nDesenvolvi a *Central Contábil* para escritórios de SC que perdem tempo cobrando XML de NFC-e dos clientes todo fim de mês: o *NotaSync* busca as notas e cancelamentos direto na SEF/SC de madrugada pelo certificado A1 do escritório no SAT, e ainda entrega *Auditor IBS/CBS* (com a Calculadora RTC da Receita), *DANFSe no navegador*, *Conversor XML → Excel* e o módulo *Em Dia*.\n\nPosso te enviar uma prévia rápida ou agendar 10 min para você ver funcionando na prática para a {empresa}?',
+    'Olá, tudo bem? Sou o {autor}, da MakerPixel (Tubarão/SC).\n\nEstou entrando em contato com escritórios de {cidade} que querem eliminar a cobrança manual de NFC-e (mod. 65) no fechamento. Na *Central Contábil*, o *NotaSync* baixa as notas e cancelamentos direto da SEF/SC usando o certificado A1 do próprio escritório no SAT — sem instalar nada no cliente — e já prepara o ZIP organizado por competência, além de incluir *Auditor IBS/CBS (LC 214/2025)* e *Em Dia*.\n\nTeria 10 minutinhos nesta semana para eu te mostrar na tela?',
+    'Olá! Tudo bem com a equipe da {empresa}?\n\nMe chamo {autor}, sou desenvolvedor aqui em SC e criei a *Central Contábil* focada na rotina fiscal catarinense: captura automática de NFC-e/NF-e/CT-e na SEF/SC (*NotaSync*), auditoria contínua de *IBS/CBS* integrada à calculadora da Receita Federal, gerador de *DANFSe* e *XML → Excel*.\n\nEstamos abrindo vagas para teste assistido com 2 ou 3 empresas da sua carteira sem compromisso. Faz sentido conversarmos 10 minutos?',
+  ];
+
   const modelosMensagem = {
     apresentacao: {
-      titulo: '1ª Abordagem - MakerPixel Contábil para SCI',
-      corpo: 'Olá {nome}, tudo bem? Me chamo {autor} da MakerPixel aqui de Tubarão/SC. Desenvolvemos o software MakerPixel Contábil, especializado em escritórios de contabilidade que utilizam o sistema SCI Único (com conciliação bancária 100% automática, controle de vencimentos e conferências fiscais inteligentes). Gostaria de saber se vocês da {empresa} em {cidade} teriam 10 minutinhos nesta semana para conhecer como os escritórios da região estão economizando mais de 20 horas semanais por analista?',
+      titulo: '1ª Abordagem - Central Contábil v4.1.4',
+      corpo: variacoesApresentacao[0],
     },
     lembrete: {
       titulo: 'Lembrete Amigável (após 3 dias sem resposta)',
-      corpo: 'Olá {nome}, tudo bem? Passando apenas para saber se você conseguiu dar uma olhada na mensagem anterior sobre a automação do software MakerPixel Contábil para o SCI na {empresa}. Temos casos práticos de escritórios em {cidade} com ótimos resultados.',
+      corpo: 'Olá, tudo bem? Passando só para confirmar se você conseguiu ver minha mensagem sobre o *NotaSync* (captura de NFC-e direto da SEF/SC pelo certificado do contador no SAT) e o *Auditor IBS/CBS* para a {empresa} em {cidade}.\n\nSe quiser, te mando um resumo em 2 minutos sem compromisso.',
     },
     demonstracao: {
-      titulo: 'Convite para Demonstração Prática',
-      corpo: 'Olá {nome}! Que ótimo conversar contigo. Podemos agendar uma rápida demonstração online de 15 minutos para eu mostrar a tela do MakerPixel Contábil funcionando com o SCI Único na prática para a equipe da {empresa}?',
+      titulo: 'Convite para Demonstração Prática (15 min)',
+      corpo: 'Que ótimo conversar com você! Podemos fazer uma demonstração rápida de 15 minutos pelo Google Meet para eu mostrar o *NotaSync*, o *Auditor IBS/CBS* e o *Em Dia* rodando na prática para a equipe da {empresa}?\n\nQual horário fica melhor para você amanhã ou depois?',
     },
   };
 
+  const respostasRapidas: { id: string; label: string; texto: string }[] = [
+    {
+      id: 'sieg',
+      label: 'Já uso SIEG / Arquivei',
+      texto: 'Entendo perfeitamente! O SIEG e o Arquivei são ótimos para NF-e nacional (mod. 55). O diferencial da Central Contábil aqui em SC é a *NFC-e (mod. 65)* de comércio/varejo: o NotaSync busca direto na SEF/SC usando o certificado A1 do próprio escritório vinculado no SAT (Boletim Técnico 2026/003), sem instalar aplicativo no caixa do cliente e sem cobrar taxa por CNPJ adicional. Posso te mostrar em 10 min?',
+    },
+    {
+      id: 'como-funciona',
+      label: 'Como funciona / Instala no cliente?',
+      texto: 'Não precisa instalar absolutamente nada no computador do cliente! Você sobe o certificado A1 do próprio escritório no cofre criptografado (AES-256-GCM), cadastra os CNPJs vinculados no SAT e o robô busca as NFC-e, NF-e, CT-e e cancelamentos direto na SEF/SC. Depois é só baixar o ZIP organizado por empresa e competência e importar no seu sistema contábil.',
+    },
+    {
+      id: 'seguranca',
+      label: 'Segurança do Certificado A1',
+      texto: 'Segurança foi nossa prioridade nº 1: o arquivo A1 e a senha ficam em cofre criptografado com AES-256-GCM (Envelope Encryption), com escopo exclusivo para consulta na SEF/SC e conformidade total com a LGPD (inclusive com portabilidade em ZIP e exclusão definitiva se um dia cancelar). Podemos começar testando com apenas 2 empresas para sua equipe validar.',
+    },
+    {
+      id: 'valores',
+      label: 'Qual o valor / Planos?',
+      texto: 'Trabalhamos com 3 planos sem trava de módulos (todos incluem NotaSync, Auditor IBS/CBS, DANFSe, XML→Excel e Em Dia): *Essencial* (até 2 usuários / 30 empresas — R$ 349/mês), *Escritório* (até 5 usuários / 80 empresas — R$ 649/mês) e *Escritório+* (ilimitado — R$ 1.149/mês). Antes de qualquer contratação, fazemos um teste assistido com 2–3 empresas para você validar na prática. Vamos agendar?',
+    },
+  ];
+
   const FRASE_SAIDA = 'Se não fizer sentido agora, é só me avisar que não volto a escrever.';
+
+  // Controle rígido do teto semanal (máx 10 envios/semana para proteger o chip oficial)
+  const limiteSemanalCopiloto = Math.min(parametros.limiteLeadSemana || 10, 10);
+  const hoje = new Date();
+  const inicioSemana = new Date(hoje);
+  const diaSemana = hoje.getDay(); // 0 = dom, 1 = seg...
+  const diffSegunda = diaSemana === 0 ? -6 : 1 - diaSemana;
+  inicioSemana.setDate(hoje.getDate() + diffSegunda);
+  inicioSemana.setHours(0, 0, 0, 0);
+
+  const enviosSemanaAtual = leads.filter(l => {
+    if (!l.dataPrimeiroContato) return false;
+    return new Date(l.dataPrimeiroContato) >= inicioSemana;
+  }).length;
+  const limiteSemanalAtingido = enviosSemanaAtual >= limiteSemanalCopiloto;
 
   // Regra de priorização da Fila da Semana (máx 10 leads configurável)
   // 1º mesma região (cidade Tubarão/SC), 2º nunca contatados, 3º mais antigos
-  const limiteFila = parametros.limiteLeadSemana || 10;
-  const hoje = new Date();
+  const limiteFila = limiteSemanalCopiloto;
 
   const leadsFilaSemana = leads
     .filter(l => {
@@ -108,17 +168,20 @@ export const ProspeccaoPage: React.FC = () => {
   const totalDemonstracoes = leads.filter(l => l.etapa === 'DEMONSTRACAO' || l.etapa === 'PROPOSTA' || l.etapa === 'GANHO').length;
   const taxaResposta = totalContatados > 0 ? Math.round((totalRespostas / totalContatados) * 100) : 0;
 
-  // Montagem da mensagem interpolada com as variáveis {nome}, {empresa}, {cidade} e autor
+  // Montagem da mensagem interpolada com variação automática para não repetir texto idêntico
   const montarMensagemPronta = (lead: LeadProspeccao | null) => {
     if (!lead) return '';
     const cli = clientes.find(c => c.id === lead.clienteId);
-    const mod = modelosMensagem[modeloSelecionado];
+    const corpoBase =
+      modeloSelecionado === 'apresentacao'
+        ? variacoesApresentacao[(lead.prioridadeFila || 0) % variacoesApresentacao.length]
+        : modelosMensagem[modeloSelecionado].corpo;
 
-    let texto = mod.corpo
+    const texto = corpoBase
       .replace(/{nome}/g, cli?.contato?.split(' ')[0] || 'Parceiro(a)')
       .replace(/{empresa}/g, cli?.nomeFantasia || cli?.razaoSocial || 'Escritório')
       .replace(/{cidade}/g, cli?.cidade || 'sua região')
-      .replace(/{autor}/g, usuario.nome);
+      .replace(/{autor}/g, usuario.nome.split(' ')[0]);
 
     return `${texto}\n\n${FRASE_SAIDA}`;
   };
@@ -209,6 +272,75 @@ export const ProspeccaoPage: React.FC = () => {
                 {taxaResposta}%
               </span>
             </div>
+          </div>
+        </div>
+      </div>
+
+      {/* PAINEL COPILOTO SEMANAL (WHATSAPP BUSINESS SEGURO - MÁX 10/SEMANA) */}
+      <div className="bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-[14px] p-4 sm:p-5 border border-slate-700/70 shadow-sm">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                <ShieldCheck className="w-3.5 h-3.5" /> Modo Copiloto • Chip Único Seguro
+              </span>
+              <span className="text-[11px] text-slate-300">
+                R$ 0 de custo • Variação automática de texto • Central Contábil v4.1.4
+              </span>
+            </div>
+            <p className="text-xs text-slate-300 max-w-2xl">
+              {limiteSemanalAtingido
+                ? 'Limite semanal de 10 envios atingido. O Copiloto pausou novos disparos até segunda-feira para proteger seu WhatsApp Business.'
+                : copilotoAtivo
+                  ? 'Copiloto ativo! Clique em "Disparar Próximo" para abrir seu WhatsApp Business com a mensagem personalizada pronta.'
+                  : 'Copiloto pausado. Ative quando quiser iniciar ou retomar os envios da semana.'}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            {/* Progresso Semanal */}
+            <div className="bg-slate-950/60 border border-slate-700 rounded-xl px-3.5 py-2 min-w-[165px]">
+              <div className="flex items-center justify-between text-[11px] mb-1">
+                <span className="text-slate-400 font-semibold">Envios da semana</span>
+                <span className={`font-extrabold ${limiteSemanalAtingido ? 'text-amber-400' : 'text-emerald-400'}`}>
+                  {enviosSemanaAtual} / {limiteSemanalCopiloto}
+                </span>
+              </div>
+              <div className="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                <div
+                  className={`h-full transition-all ${limiteSemanalAtingido ? 'bg-amber-400' : 'bg-emerald-500'}`}
+                  style={{ width: `${Math.min(100, (enviosSemanaAtual / limiteSemanalCopiloto) * 100)}%` }}
+                />
+              </div>
+            </div>
+
+            {/* Botão Ativar / Pausar */}
+            <button
+              type="button"
+              onClick={toggleCopiloto}
+              className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 border transition-colors ${
+                copilotoAtivo
+                  ? 'bg-emerald-600/20 border-emerald-500/50 text-emerald-300 hover:bg-emerald-600/30'
+                  : 'bg-slate-800 border-slate-600 text-slate-300 hover:bg-slate-700'
+              }`}
+            >
+              <Power className="w-4 h-4" />
+              {copilotoAtivo ? 'Copiloto Ativo' : 'Ativar Copiloto'}
+            </button>
+
+            {/* Botão Próximo da Fila */}
+            <button
+              type="button"
+              disabled={!copilotoAtivo || limiteSemanalAtingido || leadsFilaSemana.length === 0}
+              onClick={() => {
+                const proximo = leadsFilaSemana.find(l => !l.dataPrimeiroContato) || leadsFilaSemana[0];
+                if (proximo) setLeadModal(proximo);
+              }}
+              className="min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold bg-maker-primary hover:bg-maker-primaryHover disabled:opacity-40 disabled:cursor-not-allowed text-white shadow-md shadow-maker-primary/30 flex items-center gap-2 transition-colors"
+            >
+              <Play className="w-4 h-4" />
+              {limiteSemanalAtingido ? 'Teto Semanal Atingido' : 'Disparar Próximo'}
+            </button>
           </div>
         </div>
       </div>
@@ -350,8 +482,8 @@ export const ProspeccaoPage: React.FC = () => {
                           : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
                       }`}
                     >
-                      <span className="block font-semibold">1. Apresentação SCI</span>
-                      <span className="text-[10px] opacity-75">1º contato direto</span>
+                      <span className="block font-semibold">1. Central Contábil</span>
+                      <span className="text-[10px] opacity-75">1º contato (variação automática)</span>
                     </button>
 
                     <button
@@ -379,6 +511,25 @@ export const ProspeccaoPage: React.FC = () => {
                       <span className="block font-semibold">3. Agendar Demo</span>
                       <span className="text-[10px] opacity-75">Após resposta</span>
                     </button>
+                  </div>
+                </div>
+
+                {/* Assistente de Resposta Rápida (Quando o Cliente Responder) */}
+                <div>
+                  <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 flex items-center gap-1">
+                    <Sparkles className="w-3.5 h-3.5 text-amber-500" /> Assistente de Resposta (se o cliente responder uma objeção):
+                  </span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {respostasRapidas.map(resp => (
+                      <button
+                        key={resp.id}
+                        type="button"
+                        onClick={() => setMensagemEditada(resp.texto)}
+                        className="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 hover:border-maker-primary hover:text-maker-primary transition-colors"
+                      >
+                        {resp.label}
+                      </button>
+                    ))}
                   </div>
                 </div>
 
