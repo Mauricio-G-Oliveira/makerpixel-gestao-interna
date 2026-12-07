@@ -180,48 +180,100 @@ export const ExportadorContatosModal: React.FC<ExportadorContatosModalProps> = (
     mostrarToast(`Lista de ${contatosSelecionadosLista.length} contatos copiada para o WhatsApp!`);
   };
 
+  const handleArquivoCsvUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setErroImportacao(null);
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const content = String(ev.target?.result || '').replace(/^\uFEFF/, '');
+      setTextoImportacao(content);
+    };
+    reader.onerror = () => {
+      setErroImportacao('Não foi possível ler o arquivo selecionado.');
+    };
+    reader.readAsText(file, 'UTF-8');
+  };
+
   // Ação de Importação
   const handleProcessarImportacao = () => {
     if (!textoImportacao.trim()) {
-      setErroImportacao('Cole o texto dos contatos antes de importar.');
+      setErroImportacao('Selecione um arquivo CSV ou cole o texto dos contatos antes de importar.');
       return;
     }
     setErroImportacao(null);
 
     try {
-      const linhas = textoImportacao.trim().split('\n');
+      const linhas = textoImportacao.replace(/^\uFEFF/, '').trim().split(/\r?\n/);
       const importados: ContatoTubarao[] = [];
       let index = CONTATOS_TUBARAO_RAW.length + 1;
 
       linhas.forEach(linha => {
-        const partes = linha.split(/[,;\t]/).map(p => p.trim());
-        if (partes.length >= 2 && partes[0] && partes[0] !== 'Escritório' && partes[0] !== '#') {
+        if (!linha.trim()) return;
+        const delimitador = linha.includes(';') ? ';' : linha.includes('\t') ? '\t' : ',';
+        const partes = linha
+          .split(delimitador)
+          .map(p => p.trim().replace(/^"(.*)"$/, '$1').trim());
+
+        const primeiraCol = (partes[0] || '').toLowerCase();
+        if (
+          !partes[0] ||
+          primeiraCol === 'nome' ||
+          primeiraCol === 'escritório' ||
+          primeiraCol === 'escritorio' ||
+          primeiraCol === 'nome do escritório' ||
+          primeiraCol === '#'
+        ) {
+          return;
+        }
+
+        if (partes.length >= 2) {
           const nome = partes[0];
           const telRaw = partes[1] || '';
           const telClean = telRaw.replace(/\D/g, '');
-          const bairro = partes[2] || 'Centro';
-          const endereco = partes[3] || `Tubarão - ${bairro}`;
+          const formatoCompleto =
+            partes.length >= 5 || (partes[3] && partes[3].length === 2);
+
+          const cidade = formatoCompleto ? partes[2] || 'Tubarão' : 'Tubarão';
+          const uf = formatoCompleto ? (partes[3] || 'SC').toUpperCase() : 'SC';
+          const bairro = formatoCompleto ? partes[4] || 'Centro' : partes[2] || 'Centro';
+          const endereco = formatoCompleto
+            ? partes[5] || `${cidade} - ${bairro}`
+            : partes[3] || `${cidade} - ${bairro}`;
+          const observacoes = formatoCompleto
+            ? partes[6] || 'Importado via planilha'
+            : 'Importado manualmente';
+
+          const ehCelular =
+            (telClean.length === 11 && telClean[2] === '9') ||
+            (telClean.length === 13 && telClean.startsWith('55') && telClean[4] === '9');
+          const telSem55 =
+            telClean.length === 13 && telClean.startsWith('55')
+              ? telClean.slice(2)
+              : telClean;
 
           importados.push({
             id: `cli-imp-${Date.now()}-${index}`,
             numero: index++,
             nome,
-            telefone: telClean,
+            telefone: telSem55,
             telefoneOriginal: telRaw,
-            tipo: telClean.length === 11 && telClean[2] === '9' ? 'Celular' : 'Fixo',
-            hasWhatsapp: telClean.length === 11 && telClean[2] === '9',
+            tipo: ehCelular ? 'Celular' : 'Fixo',
+            hasWhatsapp: ehCelular,
             endereco,
             bairro,
-            cidade: 'Tubarão',
-            uf: 'SC',
+            cidade,
+            uf,
             isOrprocon: nome.toLowerCase().includes('orprocon'),
-            observacoes: 'Importado manualmente',
+            observacoes,
           });
         }
       });
 
       if (importados.length === 0) {
-        setErroImportacao('Nenhum contato válido encontrado. Formato esperado: Nome, Telefone, Bairro, Endereço');
+        setErroImportacao(
+          'Nenhum contato válido encontrado. Use: Nome;Telefone;Cidade;UF;Bairro;Endereco;Observacoes'
+        );
         return;
       }
 
@@ -229,7 +281,7 @@ export const ExportadorContatosModal: React.FC<ExportadorContatosModalProps> = (
         onImportarNovos(importados);
       }
 
-      mostrarToast(`Sucesso! ${importados.length} novos contatos processados.`);
+      mostrarToast(`Sucesso! ${importados.length} contatos enviados para a base de prospecção.`);
       setTextoImportacao('');
       setAbaAtiva('exportar');
     } catch (err: any) {
@@ -617,17 +669,29 @@ export const ExportadorContatosModal: React.FC<ExportadorContatosModalProps> = (
         ) : (
           /* ABA: IMPORTADOR EM MASSA */
           <div className="space-y-4">
-            <div className="p-3.5 rounded-xl bg-blue-50/60 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/40 text-xs text-slate-700 dark:text-slate-300">
-              <h4 className="font-bold text-maker-primary mb-1 flex items-center gap-1.5">
+            <div className="p-3.5 rounded-xl bg-blue-50/60 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/40 text-xs text-slate-700 dark:text-slate-300 space-y-2">
+              <h4 className="font-bold text-maker-primary flex items-center gap-1.5">
                 <Upload className="w-4 h-4" /> Como importar novos contatos em massa
               </h4>
               <p>
-                Cole abaixo uma lista de escritórios contábeis. Cada linha deve conter:
+                Selecione um arquivo <strong>.CSV</strong> ou cole os dados abaixo (separados por <code>;</code>, <code>,</code> ou tabulação). Contatos com telefone já cadastrado são ignorados automaticamente:
                 <br />
                 <code className="font-mono font-bold bg-white dark:bg-slate-800 px-1.5 py-0.5 rounded mt-1 inline-block">
-                  Nome do Escritório, Telefone, Bairro, Endereço
+                  Nome;Telefone;Cidade;UF;Bairro;Endereco;Observacoes
                 </code>
               </p>
+              <div className="pt-1">
+                <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-blue-300 dark:border-blue-700 text-maker-primary font-bold cursor-pointer hover:bg-blue-50 dark:hover:bg-slate-700 transition-colors">
+                  <FileSpreadsheet className="w-4 h-4" />
+                  Selecionar Arquivo CSV (.csv)
+                  <input
+                    type="file"
+                    accept=".csv,.txt"
+                    onChange={handleArquivoCsvUpload}
+                    className="hidden"
+                  />
+                </label>
+              </div>
             </div>
 
             {erroImportacao && (
@@ -638,13 +702,13 @@ export const ExportadorContatosModal: React.FC<ExportadorContatosModalProps> = (
 
             <div>
               <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
-                Cole os dados dos contatos (CSV ou texto delimitado por vírgula):
+                Prévia / Dados dos contatos (você pode editar ou colar linhas diretamente):
               </label>
               <textarea
                 value={textoImportacao}
                 onChange={e => setTextoImportacao(e.target.value)}
                 rows={8}
-                placeholder={`Exemplo:\nContabilidade Estrela, 48999887766, Centro, Rua das Flores 100\nSoluções Fiscais Sul, 4836224400, Oficinas, Av. Principal 50`}
+                placeholder={`Exemplo:\nContabilidade Floripa;48988221122;Florianópolis;SC;Centro;Rua Felipe Schmidt, 392;WhatsApp divulgado no site`}
                 className="w-full p-3 font-mono text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-maker-darkCard text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-maker-primary"
               />
             </div>

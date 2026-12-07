@@ -825,14 +825,31 @@ export function useAppData() {
 
   // IMPORTAÇÃO EM MASSA DE CONTATOS
   const importarContatosEmMassa = (novosContatos: any[]) => {
-    const novosClientes: Cliente[] = novosContatos.map(c => {
-      const docLimpo = `TB${String(c.numero || Date.now()).padStart(4, '0')}000100`;
+    const telefonesExistentes = new Set(
+      clientes.map(cl => (cl.telefone || '').replace(/\D/g, '')).filter(Boolean)
+    );
+
+    const contatosUnicos = novosContatos.filter(c => {
+      const tel = (c.telefone || '').replace(/\D/g, '');
+      if (tel && telefonesExistentes.has(tel)) return false;
+      if (tel) telefonesExistentes.add(tel);
+      return true;
+    });
+
+    if (contatosUnicos.length === 0) return;
+
+    const novosClientes: Cliente[] = [];
+    const novosLeads: LeadProspeccao[] = [];
+
+    contatosUnicos.forEach((c, idx) => {
+      const cliId = c.id || `cli-${Date.now()}-${idx}-${Math.random().toString(36).substring(2, 6)}`;
+      const docLimpo = `IMP${String(c.numero || Date.now() + idx).padStart(4, '0')}000100`;
       const obsTexto = c.isOrprocon
         ? '⚠️ EMPRESA ONDE TRABALHO: NÃO ABORDAR'
         : `Bairro: ${c.bairro || 'Centro'} | Tipo: ${c.tipo || 'Fixo'}${c.observacoes ? ' | ' + c.observacoes : ''}`;
 
-      return {
-        id: c.id || `cli-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+      novosClientes.push({
+        id: cliId,
         documento: docLimpo,
         razaoSocial: (c.nome || 'Escritório Contábil').toUpperCase(),
         nomeFantasia: c.nome || 'Escritório Contábil',
@@ -841,7 +858,7 @@ export function useAppData() {
         telefone: c.telefone || '',
         cidade: c.cidade || 'Tubarão',
         uf: c.uf || 'SC',
-        endereco: c.endereco || 'Tubarão/SC',
+        endereco: c.endereco || `${c.cidade || 'Tubarão'}/${c.uf || 'SC'}`,
         cnae: '6920-6/01 - Atividades de contabilidade',
         origem: 'PROSPECCAO',
         situacao: 'LEAD',
@@ -849,28 +866,26 @@ export function useAppData() {
         observacoes: obsTexto,
         criadoEm: new Date().toISOString().substring(0, 10),
         historicoInteracoes: [],
-      };
-    });
+      });
 
-    const novosLeads: LeadProspeccao[] = novosContatos.map(c => {
-      const cliId = c.id || `cli-${Date.now()}`;
       if (c.isOrprocon) {
-        return {
+        novosLeads.push({
           id: `lead-${cliId}`,
           clienteId: cliId,
           etapa: 'SAIU_DA_LISTA',
           motivoPerda: 'Empresa onde trabalho: não abordar',
           prioridadeFila: 9999,
           historicoEnvios: [],
-        };
+        });
+      } else {
+        novosLeads.push({
+          id: `lead-${cliId}`,
+          clienteId: cliId,
+          etapa: 'NOVO',
+          prioridadeFila: c.numero || 50 + idx,
+          historicoEnvios: [],
+        });
       }
-      return {
-        id: `lead-${cliId}`,
-        clienteId: cliId,
-        etapa: 'NOVO',
-        prioridadeFila: c.numero || 50,
-        historicoEnvios: [],
-      };
     });
 
     setClientes(prev => [...prev, ...novosClientes]);
@@ -880,7 +895,7 @@ export function useAppData() {
       'Clientes',
       'Massa',
       'CRIAR',
-      `${novosContatos.length} novos contatos importados para a base.`
+      `${novosClientes.length} novos contatos importados para a base.`
     );
   };
 
