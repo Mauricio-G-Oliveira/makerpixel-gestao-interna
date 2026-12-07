@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Target,
   Send,
@@ -14,6 +14,7 @@ import {
   Ban,
   Check,
   Download,
+  RotateCcw,
 } from 'lucide-react';
 import { Badge } from '../../components/common/Badge';
 import { Modal } from '../../components/common/Modal';
@@ -43,6 +44,7 @@ export const ProspeccaoPage: React.FC = () => {
 
   // Modelos de Mensagem com Variáveis
   const [modeloSelecionado, setModeloSelecionado] = useState<'apresentacao' | 'lembrete' | 'demonstracao'>('apresentacao');
+  const [mensagemEditada, setMensagemEditada] = useState('');
   const [copiadoToast, setCopiadoToast] = useState(false);
 
   // Modelos pré-configurados
@@ -120,6 +122,12 @@ export const ProspeccaoPage: React.FC = () => {
 
     return `${texto}\n\n${FRASE_SAIDA}`;
   };
+
+  useEffect(() => {
+    if (leadModal) {
+      setMensagemEditada(montarMensagemPronta(leadModal));
+    }
+  }, [leadModal?.id, modeloSelecionado]);
 
   const handleCopiarEmail = (texto: string) => {
     navigator.clipboard.writeText(texto);
@@ -322,8 +330,8 @@ export const ProspeccaoPage: React.FC = () => {
         >
           {(() => {
             const cli = clientes.find(c => c.id === leadModal.clienteId);
-            const mensagemPronta = montarMensagemPronta(leadModal);
-            const waLink = `https://wa.me/55${(cli?.telefone || '').replace(/\D/g, '')}?text=${encodeURIComponent(mensagemPronta)}`;
+            const mensagemAtual = mensagemEditada;
+            const waLink = `https://wa.me/55${(cli?.telefone || '').replace(/\D/g, '')}?text=${encodeURIComponent(mensagemAtual)}`;
 
             return (
               <div className="space-y-5">
@@ -374,21 +382,26 @@ export const ProspeccaoPage: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Prévia da Mensagem Formatada */}
+                {/* Mensagem Editável */}
                 <div>
-                  <div className="flex items-center justify-between mb-1.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                     <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
-                      Mensagem Personalizada ({cli?.contato || 'Contato'} • {cli?.cidade}):
+                      Mensagem Personalizada ({cli?.contato || 'Contato'} • {cli?.cidade}) — editável:
                     </label>
-                    <span className="text-[10px] text-emerald-600 font-semibold">
-                      ✓ Termina com frase de saída obrigatória
-                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setMensagemEditada(montarMensagemPronta(leadModal))}
+                      className="text-[11px] font-semibold text-maker-primary hover:underline flex items-center gap-1"
+                    >
+                      <RotateCcw className="w-3 h-3" /> Restaurar modelo
+                    </button>
                   </div>
                   <textarea
-                    readOnly
-                    rows={6}
-                    value={mensagemPronta}
-                    className="w-full text-xs p-3.5 rounded-xl border border-maker-border dark:border-maker-darkBorder bg-slate-50 dark:bg-maker-darkBg text-slate-800 dark:text-slate-200 focus:outline-none font-mono"
+                    rows={7}
+                    value={mensagemEditada}
+                    onChange={e => setMensagemEditada(e.target.value)}
+                    placeholder="Edite a mensagem antes de copiar ou abrir no WhatsApp..."
+                    className="w-full text-xs p-3.5 rounded-xl border border-maker-border dark:border-maker-darkBorder bg-white dark:bg-maker-darkBg text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-maker-primary font-mono"
                   />
                 </div>
 
@@ -420,7 +433,7 @@ export const ProspeccaoPage: React.FC = () => {
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
-                      onClick={() => handleCopiarEmail(mensagemPronta)}
+                      onClick={() => handleCopiarEmail(mensagemAtual)}
                       className="min-h-[44px] px-4 py-2 text-xs font-bold rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 flex items-center gap-2"
                     >
                       {copiadoToast ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
